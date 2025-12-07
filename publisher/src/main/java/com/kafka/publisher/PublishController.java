@@ -1,0 +1,29 @@
+package com.kafka.publisher;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("publish")
+public class PublishController {
+
+    @Autowired
+    private PublisherService service;
+    
+    @PutMapping
+    public ResponseEntity<String> publishMessage() {
+
+        int count =100;
+        while (count >0) {
+            service.publishMessage("test-topic", Math.random() + ", " + Math.random());
+            count--;
+        }
+
+        return ResponseEntity.status(HttpStatus.OK).body("Message published successfully");
+    }
+}

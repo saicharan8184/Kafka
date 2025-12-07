@@ -1,0 +1,4 @@
+docker exec -it kafka kafka-console-consumer --bootstrap-server localhost:9092 --topic test-topic --from-beginning
+docker exec -it kafka kafka-console-consumer --bootstrap-server localhost:9092 --describe --help
+docker exec -it kafka kafka-topics --bootstrap-server localhost:9092 --describe --topic test-topic
+docker exec -it kafka kafka-topics --list --bootstrap-server localhost:9092
