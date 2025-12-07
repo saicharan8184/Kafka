@@ -4,7 +4,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -16,11 +15,12 @@ public class PublishController {
     private PublisherService service;
     
     @PutMapping
-    public ResponseEntity<String> publishMessage() {
+    public ResponseEntity<String> publishMessage() throws InterruptedException {
 
         int count =100;
         while (count >0) {
-            service.publishMessage("test-topic", Math.random() + ", " + Math.random());
+            service.publishMessage("test-topic", "location coordinates: " + Math.random() + ", " + Math.random());
+            Thread.sleep(1000);
             count--;
         }
 

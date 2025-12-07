@@ -9,6 +9,7 @@ services:
 
     environment:
       KAFKA_KRAFT_MODE: 'true'
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'false'
 
       CLUSTER_ID: '1L6g7nGhU-eAKfL--X25wo'
       KAFKA_NODE_ID: 1
