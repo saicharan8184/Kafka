@@ -14,4 +14,9 @@ public class PublisherService {
         kafkaTemplate.send("test-topic", message);
         return true;
     }
+
+    public boolean publishMessageSaga(String topic, String key, String message) {
+        kafkaTemplate.send(topic, key, message);
+        return true;
+    }
 }

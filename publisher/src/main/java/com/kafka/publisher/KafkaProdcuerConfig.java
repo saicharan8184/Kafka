@@ -14,4 +14,10 @@ public class KafkaProdcuerConfig {
                 .build();
     }
 
+    @Bean
+    public NewTopic topic2() {
+        return TopicBuilder.name("release-commands")
+                .build();
+    }
+
 }
